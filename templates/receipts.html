@@ -12,11 +12,11 @@
 <body>
   <h1>Lista chitanțelor</h1>
   <a href="/logout" style="float:right; color:red;">Logout</a>
-  <form method="get" action="/receipts">
+  <!-- <form method="get" action="/receipts">
     <label for="user_id">User ID:</label>
     <input type="number" name="user_id" min="1" value="{{ user_id or 1 }}">
     <button type="submit">Încarcă</button>
-  </form>
+  </form> -->
 
   {% if receipts %}
     {% for r in receipts %}

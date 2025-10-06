@@ -8,8 +8,10 @@ from jose import jwt
 
 env_path = find_dotenv()
 load_dotenv(env_path)
-print("AUTH_DOMAIN = ", repr(os.getenv("AUTH0_DOMAIN")))
-print("AUTH_AUDIENCE = ", repr(os.getenv("AUTH0_AUDIENCE")))
+
+#print("AUTH_DOMAIN = ", repr(os.getenv("AUTH0_DOMAIN")))
+#print("AUTH_AUDIENCE = ", repr(os.getenv("AUTH0_AUDIENCE")))
+
 AUTH0_DOMAIN   = os.getenv("AUTH0_DOMAIN")           
 AUTH0_AUDIENCE = os.getenv("AUTH0_AUDIENCE")          
 APP_SECRET_KEY = os.getenv("APP_SECRET_KEY", "dev")
@@ -24,7 +26,7 @@ CORS(app, resources={r"/*": {"origins": [allowed_origin, "http://localhost:3000"
 receipts = [
     {
         "id": 1,
-        "user_id": 1,
+        "user_id": 10059250444938975266,
         "store": "Profi Rom Food SRL",
         "address": "Str. Nationala, nr. 33-35, Iasi",
         "items": [
@@ -158,7 +160,7 @@ receipts = [
     },
     {
         "id": 8,
-        "user_id": 2,
+        "user_id": 10059250444938975266,
         "store": "Kaufland Romania",
         "address": "Str. Dacia nr. 56, Iasi",
         "items": [
@@ -254,15 +256,22 @@ def health():
 @app.get("/api/receipts")
 def get_receipts():
     claims = verify_access_token(request.headers.get("Authorization"))
-    sub = claims.get("sub")  
+    sub = claims.get("sub").strip("auth0|").strip("google-oauth2|")
+    print(sub)
 
-    user_id_q = request.args.get("user_id", type=int)
-    if user_id_q:
-        user_id = user_id_q
-    else:
-        user_id = 1
+    # user_id_q = request.args.get("user_id", type=int)
+    # if user_id_q:
+    #     user_id = user_id_q
+    # else:
+    #     user_id = 1
 
-    return jsonify([r for r in receipts if r["user_id"] == user_id])
+    # for r in receipts:
+    #     print(r["user_id"])
+    #     print(sub)
+    #     print()
+    #     if r["user_id"] == sub:
+    #         print(1)
+    return jsonify([r for r in receipts if str(r["user_id"]) == sub])
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", "8000")))

@@ -82,15 +82,15 @@ def receipts():
         return redirect(url_for("login"))
 
 
-    user_id = request.args.get("user_id", type=int) or 1
+    # user_id = request.args.get("user_id", type=int) or 1
 
     url = f"{API_BASE}/api/receipts"
     try:
         resp = requests.get(
             url,
-            params={"user_id": user_id},
+            # params={"user_id": user_id},
             headers={"Authorization": f"Bearer {access_token}"},
-            timeout=8,
+            # timeout=8,
         )
     except Exception as e:
         return f"Upstream API error: {e}", 502
@@ -99,7 +99,7 @@ def receipts():
         return f"Upstream API error: {resp.status_code} {resp.text}", 502
 
     data = resp.json()
-    return render_template("receipts.html", receipts=data, user_id=user_id)
+    return render_template("receipts.html", receipts=data)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
