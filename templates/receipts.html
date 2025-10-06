@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Chitante</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 10px; margin: 10px 0; }
+    form { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Lista chitanțelor</h1>
+  <a href="/logout" style="float:right; color:red;">Logout</a>
+  <form method="get" action="/receipts">
+    <label for="user_id">User ID:</label>
+    <input type="number" name="user_id" min="1" value="{{ user_id or 1 }}">
+    <button type="submit">Încarcă</button>
+  </form>
+
+  {% if receipts %}
+    {% for r in receipts %}
+      <div class="card">
+        <b>#{{ r.id }}</b> - <b>{{ r.store }}</b> - {{ r.date }} - total: <b>{{ r.total }}</b> ({{ r.payment_method }})
+        <div><small>{{ r.address }}</small></div>
+        <ul>
+          {% for i in r["items"] %}
+            <li>{{ i.qty }} x {{ i.name }} -> {{ i.price }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p><i>Nu exista chitante pentru acest utilizator.</i></p>
+  {% endif %}
+
+</body>
+</html>
